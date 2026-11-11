@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "web/Site/**/*.php",
+      "use": "@vercel/php"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/web/Site/static/$1"
+    },
+    {
+      "src": "/css/(.*)",
+      "dest": "/web/Site/css/$1"
+    },
+    {
+      "src": "/imagens/(.*)",
+      "dest": "/web/Site/imagens/$1"
+    },
+    {
+      "src": "/fonts/(.*)",
+      "dest": "/web/Site/fonts/$1"
+    },
+    {
+      "src": "/(.*\\.php)",
+      "dest": "/web/Site/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/web/Site/index.php"
+    }
+  ],
+  "env": {
+    "DB_DRIVE": "pgsql",
+    "API_BASE_URL": "@api_base_url"
+  },
+  "regions": ["gru1"]
+}

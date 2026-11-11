@@ -1,0 +1,66 @@
+services:
+  # ================================================================
+  # Senhor Bolo — API REST PHP no Render
+  # ================================================================
+  # Deploy automático a partir do GitHub (pasta /api)
+  # Render detecta PHP via Nixpacks automaticamente
+  # ================================================================
+  - type: web
+    name: senhorbolo-api
+    runtime: image
+    # Render usa Nixpacks: detecta composer.json → PHP automaticamente
+    # Se falhar com Nixpacks, descomente a seção docker abaixo
+    plan: free
+    buildCommand: |
+      cd api
+      composer install --no-dev --optimize-autoloader
+    startCommand: |
+      cd api && php -S 0.0.0.0:$PORT -t public_html
+    rootDir: .
+    envVars:
+      - key: DB_DRIVE
+        value: pgsql
+      - key: DB_HOST
+        sync: false   # Preencher com host do Supabase no dashboard
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        value: postgres
+      - key: DB_USER
+        sync: false   # Preencher com usuário do Supabase no dashboard
+      - key: DB_PASS
+        sync: false   # Preencher com senha do Supabase no dashboard
+      - key: JWT_SECRET
+        generateValue: true
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+
+  # ================================================================
+  # Senhor Bolo — Web E-Commerce PHP no Render
+  # ================================================================
+  - type: web
+    name: senhorbolo-web
+    plan: free
+    buildCommand: |
+      cd web/Site
+      echo "Web PHP build OK"
+    startCommand: |
+      cd web/Site && php -S 0.0.0.0:$PORT
+    rootDir: .
+    envVars:
+      - key: DB_DRIVE
+        value: pgsql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        value: postgres
+      - key: DB_USER
+        sync: false
+      - key: DB_PASS
+        sync: false
+      - key: API_BASE_URL
+        sync: false   # Preencher com URL da API Render após deploy
