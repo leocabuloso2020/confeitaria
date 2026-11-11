@@ -1,0 +1,52 @@
+version: '3.8'
+
+# ============================================================
+# Senhor Bolo - Docker Compose
+# PostgreSQL 14 para desenvolvimento local
+# 
+# USO:
+#   docker compose up -d
+#   (aguardar ~10 segundos para o banco inicializar)
+#   Depois rode: start_all.bat
+# ============================================================
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: senhor_bolo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: senhor_bolo_user
+      POSTGRES_PASSWORD: senha_segura_123
+      POSTGRES_DB: senhor_bolo
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=pt_BR.UTF-8"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/senhor_bolo_database.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U senhor_bolo_user -d senhor_bolo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: senhor_bolo_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@senhorbolo.com
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - admin  # Só sobe com: docker compose --profile admin up -d
+
+volumes:
+  postgres_data:
+    name: senhor_bolo_pgdata

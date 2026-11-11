@@ -1,0 +1,32 @@
+﻿# Dependências
+vendor/
+node_modules/
+.dart_tool/
+build/
+.pub-cache/
+
+# Compilados C#
+desktop/**/bin/
+desktop/**/obj/
+*.user
+
+# Senhas e ambientes
+.env
+.env.local
+.env.production
+*.env
+
+# Banco local
+*.pgdata/
+
+# IDE
+.idea/
+.vscode/
+*.suo
+*.vs/
+
+# Mobile
+mobile/**/android/.gradle/
+mobile/**/ios/Pods/
+mobile/**/.flutter-plugins
+mobile/**/.flutter-plugins-dependencies
