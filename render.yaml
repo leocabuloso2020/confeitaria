@@ -6,7 +6,7 @@ services:
   # Render detecta PHP via Nixpacks automaticamente
   # ================================================================
   - type: web
-    name: senhorbolo-api
+    name: confeitaria-api
     runtime: image
     # Render usa Nixpacks: detecta composer.json → PHP automaticamente
     # Se falhar com Nixpacks, descomente a seção docker abaixo
@@ -41,7 +41,7 @@ services:
   # Senhor Bolo — Web E-Commerce PHP no Render
   # ================================================================
   - type: web
-    name: senhorbolo-web
+    name: confeitaria-web
     plan: free
     buildCommand: |
       cd web/Site
