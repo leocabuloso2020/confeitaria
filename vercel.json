@@ -2,15 +2,11 @@
   "version": 2,
   "builds": [
     {
-      "src": "web/Site/**/*.php",
+      "src": "web/Site/vercel_router.php",
       "use": "vercel-php@0.7.3"
     }
   ],
   "routes": [
-    {
-      "src": "/static/(.*)",
-      "dest": "/web/Site/static/$1"
-    },
     {
       "src": "/css/(.*)",
       "dest": "/web/Site/css/$1"
@@ -20,16 +16,12 @@
       "dest": "/web/Site/imagens/$1"
     },
     {
-      "src": "/fonts/(.*)",
-      "dest": "/web/Site/fonts/$1"
-    },
-    {
-      "src": "/(.*\\.php)",
-      "dest": "/web/Site/$1"
+      "src": "/sass/(.*)",
+      "dest": "/web/Site/sass/$1"
     },
     {
       "src": "/(.*)",
-      "dest": "/web/Site/index.php"
+      "dest": "/web/Site/vercel_router.php"
     }
   ],
   "regions": ["gru1"]
