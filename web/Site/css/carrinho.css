@@ -1,0 +1,594 @@
+.material-icons.md-30 {
+  font-size: 30px;
+}
+
+a {
+  text-decoration: none;
+}
+
+body {
+  margin: 0 auto;
+  background-color: #F5F5F5;
+  font-family: Raleway;
+}
+
+h1 {
+  font-size: 52px;
+}
+
+h2 {
+  font-size: 40px;
+}
+
+h3 {
+  font-size: 25px;
+}
+
+h4 {
+  font-size: 20px;
+}
+
+header {
+  position: relative;
+  height: 218px;
+}
+
+nav {
+  margin: 0;
+  margin-top: 10px;
+}
+
+nav a {
+  margin-left: 140px;
+  color: white;
+  font-size: 23px;
+  text-decoration: none;
+  -webkit-transition: .7s;
+  transition: .7s;
+}
+
+nav a:hover {
+  color: #b8b8b8;
+}
+
+nav a:first-of-type {
+  margin-left: 0px;
+}
+
+#caixao {
+  position: absolute;
+  z-index: 1;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-pack: distribute;
+      justify-content: space-around;
+  background-color: #0BBAB3;
+  width: 90%;
+  padding-left: 5%;
+  padding-right: 5%;
+  height: 140px;
+  border-radius: 0px 0px 20px 20px;
+}
+
+#caixao .searchHolder {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  width: 522px;
+  height: 56px;
+}
+
+#caixao input {
+  margin-left: 53px;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  border: none;
+  outline: none;
+  font-family: "Raleway", sans-serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #575757;
+  background-color: #E6E6E6;
+  padding-left: 30px;
+}
+
+#caixao input::-webkit-input-placeholder {
+  color: #B8B8B8;
+}
+
+#caixao input:-ms-input-placeholder {
+  color: #B8B8B8;
+}
+
+#caixao input::-ms-input-placeholder {
+  color: #B8B8B8;
+}
+
+#caixao input::placeholder {
+  color: #B8B8B8;
+}
+
+#enterinvisible {
+  height: 30px;
+  width: 30px;
+  margin: 13px 30px 13px -50px;
+  border: none;
+  background-color: #E6E6E6;
+  padding: 0px;
+}
+
+.conteudoHeader {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-pack: distribute;
+      justify-content: space-around;
+  width: 70%;
+}
+
+.linkUsuario, .linkCarrinho {
+  color: white;
+  text-decoration: none;
+}
+
+.linkUsuario img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+
+.perfilUsuario {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+
+.perfilUsuario h4 {
+  margin-left: 10px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.perfilUsuario h4 span {
+  font-weight: lighter;
+}
+
+.carrinhoCompras {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 50%;
+  width: 64px;
+  height: 64px;
+  color: #FFF;
+  background-color: #4E2F00;
+}
+
+#caixinha {
+  position: absolute;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  background-color: #4E2F00;
+  width: 100%;
+  height: 78px;
+  border-radius: 0px 0px 20px 20px;
+  top: 120px;
+}
+
+footer {
+  margin-top: 40px;
+}
+
+div.tudinho {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -ms-flex-line-pack: center;
+      align-content: center;
+  -ms-flex-pack: distribute;
+      justify-content: space-around;
+  background-color: #0BBAB3;
+  border-radius: 20px 20px 0px 0px;
+  height: 130px;
+  padding-top: 40px;
+}
+
+div.tudinho p.dev {
+  font-weight: 600;
+  color: white;
+}
+
+div.tudinho div.textito p.ti {
+  margin: 0;
+  color: white;
+  font-weight: 600;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+div.tudinho div.textito p {
+  margin: 0;
+  color: white;
+  margin-bottom: 5px;
+}
+
+div.tudinho div.redes p {
+  margin: 0;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+div.tudinho div.app p {
+  margin: 0;
+  color: white;
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+div.tudinho div.app div.zap {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+}
+
+div.tudinho div.app img.aba {
+  margin-top: -10px;
+  margin-left: -15px;
+}
+
+div.tudinho div.app img.abb {
+  margin-top: 2px;
+  width: 170px;
+  height: 52px;
+}
+
+main {
+  margin: 0 auto;
+  width: 75%;
+}
+
+div.titulol
+{
+  display:flex;
+  flex-direction: row;
+  width:210px;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+div.titulol img
+{
+  width: 35px;
+  height: 40px;
+  margin-top: 4px;
+}
+
+div.titulol p
+{
+  font-size: 25px;  
+  margin-top: 8px;
+  font-weight: 600;
+}
+
+div.englobar
+{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+div.lista
+{
+  display: flex;
+  flex-direction: column;
+  width: auto;
+}
+
+div.baixo
+{
+  display: flex;
+  align-items: center;
+  background-color: white;
+  border-radius: 16px;
+  flex-direction: row;
+  margin-left: 0px;
+  justify-content: space-between;
+  width:860px;
+  height:auto;
+  margin-bottom:20px;
+}
+
+.fundoCiano{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 138px;
+  height: 118px;
+  border-radius: 20px;
+  background-color: #64CBC7;
+}
+
+.bolo{
+  width: 107px;
+  height: 105px;
+}
+
+
+
+p.boloTitulo
+{
+  margin-bottom:0px;
+  font-size:24px;
+  font-weight: bold;
+  width: 306px;
+  max-width: 306px;
+  text-overflow: ellipsis;
+}
+
+p.boloLegenda
+{
+  margin-top:5px;
+}
+
+p.fino
+{
+  margin-bottom:0px;
+  font-size: 20px;
+}
+
+p.bold
+{
+  font-weight: bold;
+  margin-top: 5px;
+  font-size: 20px;
+}
+
+
+.qtd{
+  width: 150px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+
+}
+
+.quantidadeBolo{
+  text-align: left;
+}
+
+.quantidadeBolo h4
+{
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+
+
+input.qtd
+{
+  width: 40px;
+  height: 27px;
+  text-align: center;
+  border-radius: 10px;
+  border: 2px solid #E6E6E6;
+  outline: none;
+  color: black;
+  font-family: 'Raleway', sans-serif;
+  background-color: none;
+  font-size: 20px;
+}
+
+button.bot
+  {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width:40px;
+  height:27px;
+
+  background-color: #E6E6E6;
+  color:black;
+
+  border-radius: 8px;
+  border-style: none;
+  font-family: 'Raleway', sans-serif;
+  font-size: 40px;
+ }
+
+ .btnRemover{
+   width:80px;
+   display: flex;
+   flex-direction: row;
+   align-items: center;
+   justify-content: center
+ }
+
+
+ .remover
+ {
+  width:40px;
+  height:40px;
+
+  background-color:#88002A;
+  color:black;
+
+  border-radius: 8px;
+  border-style: none;
+ }
+
+ div.total
+ {
+   background-color: white;
+   border-radius: 20px;
+   min-height: 150px;
+   width: 420px;
+   padding:20px;
+ }
+
+ h2
+ {
+   margin-bottom: 15px;
+   margin-top: 20px;
+   font-weight: bold;
+ }
+
+ div.subtotal
+ {
+   display: flex;
+   flex-direction: row;
+   width:240px;
+   justify-content: space-between;
+ }
+
+ div.subtotal p
+ {
+   margin-top:40px;
+ }
+
+ button.compra
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top:30px;
+  width: 460px;
+  height: 51px;
+  background-color: #1EBB47;
+  border: none;
+  font-family: 'Raleway', sans-serif;;
+  font-weight: bold;
+  font-size: 20px;
+  color:#fff;
+  border-radius: 13px;
+}
+
+div.fretecupom
+{
+  display: flex;
+  flex-direction: column;
+  
+  height: auto;
+}
+
+input.frete
+{
+  width: 240px;
+  height: 45px;
+  margin-bottom: 30px;
+  padding-right: 15px;
+  padding-left: 15px;
+  border-radius: 10px;
+  border-style: none;
+  outline: none;
+  color: black;
+  font-family: 'Raleway', sans-serif;
+  background-color: #e6e6e6;
+  font-size: 20px;
+}
+
+h3
+{
+  margin-bottom: 14px;
+}
+
+div.input
+{
+  display: flex;
+  flex-direction: row;
+  width: 455px;
+  justify-content: space-between;
+}
+
+button.calcular
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 160px;
+  height: 46px;
+  background-color: #0BBAB3;
+  border: none;
+  font-family: 'Raleway', sans-serif;
+  font-weight: bold;
+  font-size: 20px;
+  color:#fff;
+  border-radius: 13px;
+}
+
+button.adicionar
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top:-25px;
+ 
+  width: 455px;
+  height: 51px;
+  background-color: #0BBAB3;
+  border: none;
+  font-family: 'Raleway', sans-serif;;
+  font-weight: bold;
+  font-size: 20px;
+  color:#fff;
+  border-radius: 13px;
+}
+
+/*# sourceMappingURL=carrinho.css.map */
