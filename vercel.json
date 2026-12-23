@@ -3,7 +3,14 @@
   "builds": [
     {
       "src": "web/Site/vercel_router.php",
-      "use": "vercel-php@0.7.3"
+      "use": "vercel-php@0.7.3",
+      "config": {
+        "includeFiles": [
+          "web/Site/css/**",
+          "web/Site/imagens/**",
+          "web/Site/sass/**"
+        ]
+      }
     }
   ],
   "routes": [
