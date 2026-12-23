@@ -3,7 +3,12 @@
     require '../vendor/autoload.php';
     use App\Services\AuthService;
 
-    $apiRoute = explode('/', $_GET['url']);
+    $url = $_GET['url'] ?? ltrim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
+    if ($url === '' || $url === 'index.php') {
+        echo json_encode(['status' => 'ok', 'service' => 'Confeitaria API', 'example' => '/api/bolo']);
+        exit;
+    }
+    $apiRoute = explode('/', $url);
 
     // Verifica se o endereço esta chamando a API
     if(isset($apiRoute[1])){
