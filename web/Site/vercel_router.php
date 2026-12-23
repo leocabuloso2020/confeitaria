@@ -1,19 +1,40 @@
 <?php
 // Roteador unico para Vercel Hobby (evita limite de 12 Serverless Functions)
 $uri = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
-$uri = ltrim($uri, '/');
+$uri = rawurldecode(ltrim($uri, '/'));
 
-if ($uri === '' || $uri === 'index.php') {
-    chdir(__DIR__);
-    require __DIR__ . '/index.php';
-    exit;
-}
-
-$target = realpath(__DIR__ . '/' . $uri);
 $base   = realpath(__DIR__);
+$target = $uri !== '' ? realpath(__DIR__ . '/' . $uri) : $base . '/index.php';
 
-// Se for um arquivo PHP dentro de web/Site
-if ($target && str_starts_with($target, $base) && is_file($target) && pathinfo($target, PATHINFO_EXTENSION) === 'php') {
+// Servir arquivos estaticos (CSS, imagens, fontes, JS)
+if ($target && str_starts_with($target, $base) && is_file($target)) {
+    $ext = strtolower(pathinfo($target, PATHINFO_EXTENSION));
+    if ($ext !== 'php') {
+        $mimes = [
+            'css'   => 'text/css; charset=utf-8',
+            'js'    => 'application/javascript; charset=utf-8',
+            'png'   => 'image/png',
+            'jpg'   => 'image/jpeg',
+            'jpeg'  => 'image/jpeg',
+            'gif'   => 'image/gif',
+            'svg'   => 'image/svg+xml',
+            'webp'  => 'image/webp',
+            'ico'   => 'image/x-icon',
+            'woff'  => 'font/woff',
+            'woff2' => 'font/woff2',
+            'ttf'   => 'font/ttf',
+            'json'  => 'application/json',
+            'map'   => 'application/json',
+        ];
+        if (isset($mimes[$ext])) {
+            header('Content-Type: ' . $mimes[$ext]);
+            header('Cache-Control: public, max-age=86400');
+        }
+        readfile($target);
+        exit;
+    }
+
+    // Arquivo PHP
     chdir(dirname($target));
     require $target;
     exit;
